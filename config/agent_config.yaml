@@ -1,0 +1,91 @@
+# agent_config.yaml — godot-ai-enhanced runtime configuration
+
+server:
+  host: "0.0.0.0"
+  port: 7890
+  workers: 1
+  reload: false
+
+llm:
+  provider_priority: ["claude", "openai", "ollama"]
+  claude_model: "claude-opus-4-8"
+  openai_model: "gpt-4o"
+  ollama_model: "llama3"
+  max_retries: 3
+  timeout_seconds: 30
+  cost_budget_usd_daily: 5.0
+
+npc:
+  default_memory_limit: 50
+  dialogue_max_tokens: 150
+  memory_consolidation_interval_hours: 1
+  voice_enabled_default: false
+  emotion_confidence_threshold: 0.6
+  response_timeout_ms: 800
+
+level_generation:
+  max_rooms: 10
+  min_rooms: 3
+  default_theme: "dark fantasy"
+  default_style: "pixel art"
+  texture_clip_threshold: 0.25
+  max_textures_per_generation: 4
+  sdxl_steps: 30
+  sdxl_guidance_scale: 7.5
+  sdxl_width: 1024
+  sdxl_height: 1024
+
+asset_enhancement:
+  default_scale: 4
+  supported_scales: [2, 4, 8]
+  default_denoise_strength: 0.5
+  tile_size: 512
+  tile_overlap: 32
+  cache_enabled: true
+  max_cache_size_gb: 5.0
+
+voice_synthesis:
+  default_speaker: "v2/en_speaker_0"
+  max_text_chars: 1000
+  segment_max_chars: 280
+  sample_rate: 24000
+  default_format: "wav"
+  bark_text_temp: 0.7
+  bark_waveform_temp: 0.7
+
+knowledge_updater:
+  schedule: "daily"
+  cron_hour: 6
+  cron_minute: 0
+  arxiv_categories: ["cs.AI", "cs.GR", "cs.CV", "cs.LG"]
+  arxiv_max_results: 50
+  arxiv_days_lookback: 7
+  semantic_scholar_queries: 3
+  top_n_papers_to_store: 20
+  dedup_enabled: true
+
+research_advisor:
+  proposals_per_report: 5
+  report_output_dir: "./reports"
+  priority_thresholds:
+    high_max_hours: 8
+    med_max_hours: 20
+
+memory:
+  db_path: "./cache/godot_ai.db"
+  faiss_path: "./cache/npc_memory.faiss"
+  npc_memory_max_per_npc: 50
+  faiss_embedding_dim: 384
+
+models:
+  cache_dir: "./models"
+  idle_unload_seconds: 600
+  device: "auto"  # auto, cuda, cpu, mps
+
+logging:
+  level: "INFO"
+  format: "%(asctime)s [%(levelname)s] %(name)s: %(message)s"
+
+docker:
+  ollama_gpu: false
+  redis_enabled: false

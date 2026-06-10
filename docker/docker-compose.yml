@@ -1,0 +1,33 @@
+﻿version: '3.8'
+
+services:
+  godot-ai-agent:
+    build: ./docker
+    ports:
+      - "7890:7890"
+    volumes:
+      - ./agent:/app/agent
+      - ./tools:/app/tools
+      - ./SECOND-KNOWLEDGE-BRAIN.md:/app/SECOND-KNOWLEDGE-BRAIN.md:ro
+    environment:
+      - ANTHROPIC_API_KEY=
+      - OPENAI_API_KEY=
+      - OLLAMA_BASE_URL=
+    command: python -m agent.main serve
+
+  ollama:
+    image: ollama/ollama:latest
+    ports:
+      - "11434:11434"
+    volumes:
+      - ollama:/root/.ollama
+    environment:
+      - OLLAMA_HOST=0.0.0.0:11434
+
+  redis:
+    image: redis:7-alpine
+    ports:
+      - "6379:6379"
+
+volumes:
+  ollama:

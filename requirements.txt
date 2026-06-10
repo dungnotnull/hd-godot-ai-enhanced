@@ -1,0 +1,65 @@
+# godot-ai-enhanced requirements
+# Install: pip install -r requirements.txt
+
+# ── Web Framework ──────────────────────────────────────────────────────────
+fastapi>=0.115.0
+uvicorn[standard]>=0.30.0
+pydantic>=2.0.0
+
+# ── CLI ────────────────────────────────────────────────────────────────────
+click>=8.1.0
+
+# ── LLM APIs ──────────────────────────────────────────────────────────────
+anthropic>=0.40.0
+openai>=1.50.0
+
+# ── HuggingFace Ecosystem ──────────────────────────────────────────────────
+transformers>=4.44.0
+torch>=2.0.0
+torchvision>=0.15.0
+sentence-transformers>=3.0.0
+diffusers>=0.30.0
+accelerate>=0.30.0
+safetensors>=0.4.0
+
+# ── Image Processing ───────────────────────────────────────────────────────
+Pillow>=10.0.0
+opencv-python-headless>=4.8.0
+scipy>=1.11.0
+numpy>=1.24.0
+
+# ── Real-ESRGAN ────────────────────────────────────────────────────────────
+basicsr>=1.4.2
+realesrgan>=0.3.0
+
+# ── Bark TTS ──────────────────────────────────────────────────────────────
+bark>=0.1.5
+
+# ── Vector Store ──────────────────────────────────────────────────────────
+faiss-cpu>=1.7.4  # use faiss-gpu if CUDA available
+
+# ── NLP ───────────────────────────────────────────────────────────────────
+nltk>=3.8.0
+
+# ── Graph Processing ──────────────────────────────────────────────────────
+networkx>=3.2.0
+
+# ── Scheduling ────────────────────────────────────────────────────────────
+apscheduler>=3.10.0
+
+# ── Configuration ─────────────────────────────────────────────────────────
+pyyaml>=6.0.0
+python-dotenv>=1.0.0
+
+# ── Audio Processing ──────────────────────────────────────────────────────
+soundfile>=0.12.0
+
+# ── Testing ───────────────────────────────────────────────────────────────
+pytest>=8.0.0
+pytest-asyncio>=0.23.0
+pytest-mock>=3.12.0
+
+# ── Optional: GPU acceleration ────────────────────────────────────────────
+# torch>=2.0.0+cu118  # CUDA 11.8
+# faiss-gpu>=1.7.4    # GPU FAISS
+# xformers>=0.0.22    # Memory-efficient attention for SD-XL
